@@ -1,0 +1,24 @@
+:root {
+  /* Theme */
+  --bg: #282828;
+  --bg1: #3c3836;
+  --bg2: #504945;
+
+  --fg: #ebdbb2;
+  --fg1: #ebdbb2;
+  --fg2: #d5c4a1;
+
+  --primary: #fabd2f;
+  --disabled: #928374;
+  --red: #fb4934;
+  --green: #b8bb26;
+
+  /* Sizes */
+  --sm: 0.5em;
+  --md: 0.75em;
+  --xl: 1.25em;
+
+  /* Misc */
+  --rad: 5px;
+  --quick: 0.2s;
+}

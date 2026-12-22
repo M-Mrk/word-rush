@@ -1,6 +1,8 @@
 <script lang="ts">
-	import favicon from '#lib/assets/favicon.svg';
-	import type { LayoutProps } from './$types';
+	import "../app.css";
+
+	import favicon from "#lib/assets/favicon.svg";
+	import type { LayoutProps } from "./$types";
 
 	let { children }: LayoutProps = $props();
 </script>
@@ -10,3 +12,9 @@
 </svelte:head>
 
 {@render children()}
+
+<style>
+	:global(body) {
+		background-color: var(--bg);
+	}
+</style>

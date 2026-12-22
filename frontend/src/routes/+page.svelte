@@ -1,2 +1,7 @@
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
+<script lang="ts">
+  import MainMenu from "#lib/screens/MainMenu.svelte";
+</script>
+
+<main class="main">
+  <MainMenu />
+</main>
