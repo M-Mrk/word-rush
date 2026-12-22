@@ -15,6 +15,10 @@
 
 <style>
 	:global(body) {
+		color: var(--text);
 		background-color: var(--bg);
+
+		font-family: var(--font-family);
+		font-size: var(--f-md);
 	}
 </style>

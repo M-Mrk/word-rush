@@ -8,15 +8,23 @@
   --fg1: #ebdbb2;
   --fg2: #d5c4a1;
 
+  --text: #fff7d6ff;
   --primary: #fabd2f;
   --disabled: #928374;
   --red: #fb4934;
   --green: #b8bb26;
 
+  /* Font */
+  --font-family: monospace;
+  --f-sm: 1em;
+  --f-md: 1.5em;
+  --f-lg: 2em;
+
   /* Sizes */
   --sm: 0.5em;
   --md: 0.75em;
-  --xl: 1.25em;
+  --lg: 1.25em;
+  --xl: 2em;
 
   /* Misc */
   --rad: 5px;

@@ -1,10 +1,12 @@
 <script lang="ts">
   import Button from "#lib/components/Button.svelte";
-
-  let s = $state(false);
+  import Section from "#lib/components/Section.svelte";
 </script>
 
-<div class="menu"></div>
+<div class="menu">
+  <Section label={"Join"} />
+  <Section label={"Create New Room"} />
+</div>
 
 <style>
   .menu {
@@ -13,7 +15,7 @@
     right: 50%;
     transform: translate(50%, -50%);
 
-    padding: var(--xl);
+    padding: var(--lg);
     background-color: var(--bg1);
     border-radius: var(--rad);
 
