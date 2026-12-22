@@ -1,0 +1,37 @@
+services:
+  backend:
+    build: ./backend
+    expose:
+      - "3000"
+    networks:
+      - app_net
+    restart: unless-stopped
+
+  frontend-assets:
+    build: ./frontend
+    volumes:
+      - frontend_dist:/shared
+    networks:
+      - app_net
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - frontend_dist:/usr/share/nginx/html:ro
+    depends_on:
+      backend:
+        condition: service_started
+      frontend-assets:
+        condition: service_completed_successfully
+    networks:
+      - app_net
+    restart: unless-stopped
+
+volumes:
+  frontend_dist:
+
+networks:
+  app_net:
