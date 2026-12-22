@@ -1,12 +1,13 @@
 <script lang="ts">
   interface Props {
     label: string;
+    topMargin?: boolean;
   }
 
-  let { label }: Props = $props();
+  let { label, topMargin }: Props = $props();
 </script>
 
-<div class="wrapper">
+<div class={["wrapper", { topMargin }]}>
   <div class="label">{label}</div>
   <div class="seperator"></div>
 </div>
@@ -18,6 +19,11 @@
     align-items: center;
     gap: var(--sm);
     width: 100%;
+    margin-bottom: var(--sm);
+  }
+
+  .wrapper.topMargin {
+    margin-top: var(--xl);
   }
 
   .label {

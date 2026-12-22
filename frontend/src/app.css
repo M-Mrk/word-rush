@@ -21,6 +21,8 @@
   --f-lg: 2em;
 
   /* Sizes */
+  --2xs: 0.1em;
+  --xs: 0.25em;
   --sm: 0.5em;
   --md: 0.75em;
   --lg: 1.25em;
