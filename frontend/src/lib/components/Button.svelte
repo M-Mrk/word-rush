@@ -38,6 +38,8 @@
     margin: var(--sm);
     padding: var(--sm);
     border-radius: var(--rad);
+    min-width: var(--xl);
+    min-height: var(--xl);
     font-weight: bold;
 
     transition: background-color var(--quick);

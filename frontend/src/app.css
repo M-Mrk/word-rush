@@ -19,8 +19,11 @@
   --f-sm: 1em;
   --f-md: 1.5em;
   --f-lg: 2em;
+  --f-xl: 3em;
 
   /* Sizes */
+  --2xs: 0.1em;
+  --xs: 0.25em;
   --sm: 0.5em;
   --md: 0.75em;
   --lg: 1.25em;
