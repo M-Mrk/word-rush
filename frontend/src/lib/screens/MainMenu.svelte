@@ -3,8 +3,18 @@
   import Section from "#lib/components/Section.svelte";
   import TextInput from "#lib/components/TextInput.svelte";
 
+  import { toastManager } from "#lib/utils/Toast.svelte.ts";
+
   function dummyValidCheck(text: string): boolean {
     return text.length % 2 == 0;
+  }
+
+  function test() {
+    toastManager.addToast({
+      title: "AAAh",
+      description: "bbbb",
+      kind: "negative",
+    });
   }
 </script>
 
@@ -18,7 +28,7 @@
   <Section label={"Create New Room"} topMargin={true} />
   <div class="section">
     <TextInput label={"Name"} checkValid={dummyValidCheck} />
-    <Button label={"New"} isPrimary={true} onPress={() => {}} />
+    <Button label={"New"} isPrimary={true} onPress={test} />
   </div>
 </div>
 
