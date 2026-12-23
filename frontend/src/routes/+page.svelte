@@ -5,5 +5,5 @@
 
 <main class="main">
   <ToastSection />
-  <MainMenu />
+  <MainMenu onJoinRoom={(roomId, userId) => {}} />
 </main>

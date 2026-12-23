@@ -3,7 +3,14 @@
   import Section from "#lib/components/Section.svelte";
   import TextInput from "#lib/components/TextInput.svelte";
 
+  import { client } from "../api/client.svelte";
   import { toastManager } from "#lib/utils/Toast.svelte.ts";
+
+  interface Props {
+    onJoinRoom: (roomId: string, userId: string) => void;
+  }
+
+  let { onJoinRoom }: Props = $props();
 
   function dummyValidCheck(text: string): boolean {
     return text.length % 2 == 0;
@@ -16,8 +23,26 @@
     });
   }
 
+  async function getUserId(name: string) {
+    const { data, error } = await client.POST("/api/users/", {
+      body: {
+        username: joinName,
+      },
+    });
+    if (error) {
+      toastManager.addToast({
+        title: "Failed to use Name!",
+        description: JSON.stringify(error.detail),
+        kind: "negative",
+      });
+      return "";
+    }
+    return data;
+  }
+
   let joinName = $state("");
-  function handleJoinLobbyPress() {
+  let roomCode = $state("");
+  async function handleJoinLobbyPress() {
     if (joinName == "") {
       toastManager.addToast({
         title: "Failed to join Lobby!",
@@ -26,6 +51,20 @@
       });
       return;
     }
+    if (roomCode == "") {
+      toastManager.addToast({
+        title: "Failed to join Lobby!",
+        description: "Room Code can not be empty.",
+        kind: "negative",
+      });
+      return;
+    }
+
+    const userId = await getUserId(joinName);
+    if (userId == "") {
+      return;
+    }
+
     toDoToast();
   }
 
@@ -58,7 +97,11 @@
         bind:value={joinName}
         checkValid={dummyValidCheck}
       />
-      <TextInput label={"Lobby Code"} checkValid={dummyValidCheck} />
+      <TextInput
+        label={"Room Code"}
+        bind:value={roomCode}
+        checkValid={dummyValidCheck}
+      />
       <Button label={"Join"} isPrimary={true} onPress={handleJoinLobbyPress} />
     </div>
     <Section label={"Create New Room"} topMargin={true} />

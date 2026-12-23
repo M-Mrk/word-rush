@@ -4,7 +4,7 @@
   interface Props {
     data: ToastData;
 
-    onDestroySelf: () => {};
+    onDestroySelf: () => void;
   }
 
   let isDestroying = $state(false);
