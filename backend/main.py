@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 import json
+import os
 import random
 import re
 import sqlite3
@@ -9,7 +10,7 @@ import uuid
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-DB_PATH = "rooms.db"
+DB_PATH = os.environ.get("DB_PATH", "rooms.db")
 DEFAULT_CATEGORIES = ["Stadt", "Land", "Fluss"]
 SINGLE_WORD_RE = re.compile(r"^[A-Za-zÄÖÜäöüß-]+$")
 
